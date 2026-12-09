@@ -1,3 +1,5 @@
+<!-- ci: trigger full test matrix -->
+
 # MAY — Multi-Architecture Y?
 
 MAY is a Kubernetes-native system for management of remote multi-architecture runners.
