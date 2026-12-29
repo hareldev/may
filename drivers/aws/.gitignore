@@ -28,3 +28,6 @@ go.work
 
 # Kubeconfig might contain secrets
 *.kubeconfig
+
+# Instance ids recorded by the EC2 e2e for CI cleanup
+e2e-instances.txt
