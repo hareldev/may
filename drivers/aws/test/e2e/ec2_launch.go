@@ -26,6 +26,7 @@ const (
 	envEC2AMI           = "AWS_AMI_ID"
 	envEC2InstanceType  = "AWS_INSTANCE_TYPE"
 	envEC2RunID         = "AWS_E2E_RUN_ID"
+	ec2InstanceIDFile   = "e2e-instances.txt"
 	ec2CIRunTagKey      = "may.konflux-ci.dev/ci-run"
 	ec2NameTagKey       = "Name"
 	ec2InstanceNameBase = "may-e2e-test"

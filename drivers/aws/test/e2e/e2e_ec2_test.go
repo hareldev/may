@@ -21,6 +21,7 @@ package e2e
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"time"
 
@@ -69,6 +70,9 @@ var _ = Describe("EC2 client", func() {
 			instanceID, err := client.LaunchInstance(ctx, cfg)
 			Expect(err).ShouldNot(HaveOccurred())
 			Expect(instanceID).ShouldNot(BeEmpty())
+			// Record the id before any later step so a crashed suite still has
+			// something for the workflow's terminate step to read.
+			Expect(recordEC2InstanceID(instanceID)).ShouldNot(HaveOccurred())
 
 			DeferCleanup(func(cleanupCtx SpecContext) {
 				Expect(client.TerminateInstance(cleanupCtx, instanceID)).ShouldNot(HaveOccurred())
@@ -100,3 +104,13 @@ var _ = Describe("EC2 client", func() {
 		}, SpecTimeout(8*time.Minute))
 	})
 })
+
+func recordEC2InstanceID(instanceID string) error {
+	file, err := os.OpenFile(ec2InstanceIDFile, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+	_, err = fmt.Fprintln(file, instanceID)
+	return err
+}

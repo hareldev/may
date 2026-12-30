@@ -141,6 +141,19 @@ jobs:
           go mod tidy
           make test-e2e-aws-coverage
 
+      - name: Terminate leftover EC2 instances
+        if: always()
+        run: |
+          set -euo pipefail
+          file=e2e-instances.txt
+          if [[ ! -s "$file" ]]; then
+            echo "No EC2 instance ids recorded."
+            exit 0
+          fi
+          mapfile -t ids < "$file"
+          aws ec2 terminate-instances --instance-ids "${ids[@]}"
+          aws ec2 wait instance-terminated --instance-ids "${ids[@]}"
+
       - name: Collect e2e coverage from instrumented pods
         if: always()
         run: |
